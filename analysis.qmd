@@ -46,7 +46,6 @@ state_change <- state_scores_2015 |>
   select(stateabb, state_name, rla_change) |>
   arrange(rla_change) |>
   collect()
-state_change
 ```
 
 ```{r}
@@ -92,30 +91,6 @@ atus_con <- dbConnect(duckdb(), "data/atus.duckdb", read_only = TRUE)
 dbplyr_act <- tbl(atus_con, "activities")
 dbplyr_resp <- tbl(atus_con, "respondents")
 dbplyr_codes <- tbl(atus_con, "activity_codes")
-dbplyr_act |> summarise(n = n()) |> collect()
-dbplyr_resp |> summarise(n = n()) |> collect()
-dbplyr_codes |> summarise(n = n()) |> collect()
-activity_counts <- dbplyr_act |>
-  inner_join(dbplyr_codes, by = "activity_code") |>
-  count(major_name, sort = TRUE) |>
-  collect()
-activity_counts
-activity_duration <- dbplyr_act |>
-  inner_join(dbplyr_codes, by = "activity_code") |>
-  group_by(major_name) |>
-  summarise(avg_duration_min = mean(duration_min, na.rm = TRUE)) |>
-  arrange(desc(avg_duration_min)) |>
-  collect()
-activity_duration
-respondent_counts <- dbplyr_resp |>
-  count(sex, employment_status) |>
-  collect()
-respondent_counts
-respondent_year_counts <- dbplyr_resp |>
-  count(year) |>
-  arrange(year) |>
-  collect()
-respondent_year_counts
 weekday_not_lf_minutes <- dbplyr_resp |>
   filter(day_type == "Weekday", employment_status == "Not in labor force") |>
   inner_join(dbplyr_act, by = "tucaseid") |>
@@ -129,7 +104,6 @@ activity_avg <- weekday_not_lf_minutes |>
   group_by(sex, major_name) |>
   summarise(mean_minutes = mean(minutes)) |>
   arrange(sex, desc(mean_minutes))
-activity_avg
 ```
 
 ```{r}
@@ -154,7 +128,6 @@ hourly_avg <- dbplyr_act |>
   group_by(sex, hour, major_name) |>
   summarise(avg_min = mean(duration_min, na.rm = TRUE)) |>
   collect()
-hourly_avg
 ```
 
 ```{r}
