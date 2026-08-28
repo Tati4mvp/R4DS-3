@@ -2,4 +2,14 @@
 title: "Analyzing School Districts and Americans' Time Use"
 author: "T"
 format: html
+execute:
+  echo: false
 ---
+
+```{r}
+#| message: false
+library(tidyverse)
+library(DBI)
+library(duckdb)
+library(dbplyr)
+```
